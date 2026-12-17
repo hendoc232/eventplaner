@@ -55,7 +55,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stat small{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
 
 /* ---------- Navigation ---------- */
-.nav{position:sticky;top:0;z-index:20;background:var(--yellow);border-bottom:1.5px solid var(--ink);
+.sbar{position:fixed;top:0;left:0;right:0;height:var(--safe-t);background:var(--ink);z-index:25}
+.nav{position:sticky;top:var(--safe-t);z-index:20;background:var(--yellow);border-bottom:1.5px solid var(--ink);
   padding:calc(var(--safe-t) * 0) 0 0}
 .nav-in{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
 .nav-in::-webkit-scrollbar{display:none}
@@ -115,12 +116,16 @@ main{padding:18px 14px calc(var(--safe-b) + 110px);max-width:760px;margin:0 auto
 .mini .d.blank{border-color:transparent}
 .mini .d.hol{color:var(--magenta);font-weight:700}
 .mini .wdm{font-size:8px;text-align:center;opacity:.6}
-.mini .d.v{place-items:start;padding:1px 2px;font-size:7px}
-.mini .d.vf{background:var(--magenta);color:var(--yellow);border-color:var(--magenta)}
-.mini .d.vf.hol{color:var(--yellow)}
-.mini .d.vi{border:2px solid var(--magenta)}
-.mini .lab{position:relative;z-index:2;align-self:end;margin:0 3px 3px;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(9px,2.9vw,15px);line-height:1;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--yellow);pointer-events:none}
-.mini .lab.li{color:var(--coral)}
+.mini .d{aspect-ratio:1/1.22;place-items:start center;padding-top:2px;font-size:9px}
+.mini .band{position:relative;z-index:2;align-self:end;height:46%;margin:0 1px 1px;display:flex;align-items:center;justify-content:center;padding:0 5px;
+  background:var(--magenta);color:var(--yellow);font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(10px,3vw,15px);line-height:1;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 0 0 1.5px var(--ink)}
+.mini .band.bi{background:repeating-linear-gradient(135deg,var(--rose) 0 6px,#f6a9bf 6px 12px);color:var(--ink)}
+.mleg{list-style:none;margin:6px 0 0;padding:0;font-size:10px;line-height:1.35}
+.mleg li{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mleg i{width:10px;height:10px;background:var(--magenta);border:1px solid var(--ink);flex:0 0 auto}
+.mleg i.bi{background:var(--rose)}
+.mleg b{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;font-size:11px}
 
 /* ---------- FAB ---------- */
 .fab{position:fixed;right:18px;bottom:calc(var(--safe-b) + 18px);z-index:30;width:64px;height:64px;border-radius:50%;
@@ -173,6 +178,7 @@ label.f > span{display:block;font-size:10px;text-transform:uppercase;letter-spac
   <div class="stats" id="stats"></div>
 </header>
 
+<div class="sbar"></div>
 <nav class="nav"><div class="nav-in" id="nav"></div></nav>
 <main id="main"></main>
 
@@ -329,24 +335,30 @@ function renderOverview(){
       const vac = es.find(e => e.type==="urlaub"), other = es.find(e => e.type!=="urlaub");
       let style = `grid-row:${row};grid-column:${col};`, cls = "d";
       if (HOLIDAYS[s]) cls += " hol";
-      if (vac){ cls += vac.status==="idee" ? " v vi" : " v vf"; }
-      else if (other){ style += other.status==="idee" ? `border-color:${TYPES[other.type].color};border-width:2px;` : `background:${TYPES[other.type].color};color:var(--yellow);border-color:transparent;`; }
-      if (vac && other) style += `box-shadow:inset 0 -4px 0 ${TYPES[other.type].color};`;
+      if (other && !vac){ style += other.status==="idee" ? `border-color:${TYPES[other.type].color};border-width:2px;` : `background:${TYPES[other.type].color};color:var(--yellow);border-color:transparent;`; }
+      if (vac && other) style += `background:${TYPES[other.type].color};color:var(--yellow);border-color:transparent;`;
       html += `<span class="${cls}" style="${style}">${d}</span>`;
     }
-    // Urlaubsnamen als Band über die Tage, pro Wochenzeile
+    // Urlaub als durchgehendes Band pro Wochenzeile; Name nur im längsten Abschnitt
+    const legend = [];
     for (const e of sorted().filter(e => e.type==="urlaub" && inMonth(e,m))){
-      let seg = null;
-      const flush = () => { if (seg) html += `<span class="lab ${e.status==="idee"?"li":""}" style="grid-row:${seg.row};grid-column:${seg.col} / span ${seg.n}">${esc(e.title)}</span>`; seg = null; };
+      const segs = []; let seg = null;
       for (let d=1; d<=days; d++){
-        const s = iso(new Date(YEAR,m,d));
-        if (s < e.start || s > (e.end||e.start)) { flush(); continue; }
+        const s2 = iso(new Date(YEAR,m,d));
+        if (s2 < e.start || s2 > (e.end||e.start)) { seg = null; continue; }
         const {row,col} = pos(d);
-        if (seg && seg.row===row) seg.n++; else { flush(); seg = {row,col,n:1}; }
+        if (seg && seg.row===row) { seg.n++; seg.last = s2; } else { seg = {row,col,n:1,first:s2,last:s2}; segs.push(seg); }
       }
-      flush();
+      const best = segs.reduce((x,y) => y.n > x.n ? y : x, segs[0]);
+      for (const g of segs){
+        const rl = g.first===e.start ? "8px" : "0", rr = g.last===(e.end||e.start) ? "8px" : "0";
+        const txt = (g===best && g.n>=2) ? esc(e.title) : "";
+        html += `<span class="band ${e.status==="idee"?"bi":""}" style="grid-row:${g.row};grid-column:${g.col} / span ${g.n};border-radius:${rl} ${rr} ${rr} ${rl}">${txt}</span>`;
+      }
+      legend.push(`<li><i class="${e.status==="idee"?"bi":""}"></i><b>${esc(e.title)}</b> ${dm(e.start)}–${dm(e.end||e.start)}${e.status==="idee"?" · Idee":""}</li>`);
     }
-    return `<button class="mini" data-m="${m}"><h4>${name}</h4><div class="grid">${html}</div></button>`;
+    const leg = legend.length ? `<ul class="mleg">${legend.join("")}</ul>` : "";
+    return `<button class="mini" data-m="${m}"><h4>${name}</h4><div class="grid">${html}</div>${leg}</button>`;
   }).join("");
   const all = sorted();
   $("#main").innerHTML = `

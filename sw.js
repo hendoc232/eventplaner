@@ -1,5 +1,5 @@
 // Offline-Cache. Bei Änderungen an der App VERSION hochzählen.
-const VERSION = "plan27-v2";
+const VERSION = "plan27-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
