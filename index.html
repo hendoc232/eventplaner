@@ -114,6 +114,13 @@ main{padding:18px 14px calc(var(--safe-b) + 110px);max-width:760px;margin:0 auto
 .mini .d{aspect-ratio:1;font-size:8px;display:grid;place-items:center;border:1px solid rgba(27,26,31,.35)}
 .mini .d.blank{border-color:transparent}
 .mini .d.hol{color:var(--magenta);font-weight:700}
+.mini .wdm{font-size:8px;text-align:center;opacity:.6}
+.mini .d.v{place-items:start;padding:1px 2px;font-size:7px}
+.mini .d.vf{background:var(--magenta);color:var(--yellow);border-color:var(--magenta)}
+.mini .d.vf.hol{color:var(--yellow)}
+.mini .d.vi{border:2px solid var(--magenta)}
+.mini .lab{position:relative;z-index:2;align-self:end;margin:0 3px 3px;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(9px,2.9vw,15px);line-height:1;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--yellow);pointer-events:none}
+.mini .lab.li{color:var(--coral)}
 
 /* ---------- FAB ---------- */
 .fab{position:fixed;right:18px;bottom:calc(var(--safe-b) + 18px);z-index:30;width:64px;height:64px;border-radius:50%;
@@ -314,13 +321,32 @@ function card(e){
 
 function renderOverview(){
   const minis = MONTHS.map((name,m) => {
-    const cells = monthGrid(m, (s,d) => {
-      const es = on(s); const e = es[0];
-      let style = "";
-      if (e){ style = e.status==="idee" ? `border-color:${TYPES[e.type].color};border-width:2px` : `background:${TYPES[e.type].color};color:var(--yellow);border-color:transparent`; }
-      return `<span class="d ${HOLIDAYS[s]?"hol":""}" style="${style}">${d}</span>`;
-    }, "d");
-    return `<button class="mini" data-m="${m}"><h4>${name}</h4><div class="grid">${cells}</div></button>`;
+    const off = wdIdx(new Date(YEAR,m,1)), days = new Date(YEAR,m+1,0).getDate();
+    const pos = d => ({row: Math.floor((off+d-1)/7)+2, col: (off+d-1)%7+1});
+    let html = WD.map((w,i) => `<span class="wdm" style="grid-row:1;grid-column:${i+1}">${w[0]}</span>`).join("");
+    for (let d=1; d<=days; d++){
+      const s = iso(new Date(YEAR,m,d)), es = on(s), {row,col} = pos(d);
+      const vac = es.find(e => e.type==="urlaub"), other = es.find(e => e.type!=="urlaub");
+      let style = `grid-row:${row};grid-column:${col};`, cls = "d";
+      if (HOLIDAYS[s]) cls += " hol";
+      if (vac){ cls += vac.status==="idee" ? " v vi" : " v vf"; }
+      else if (other){ style += other.status==="idee" ? `border-color:${TYPES[other.type].color};border-width:2px;` : `background:${TYPES[other.type].color};color:var(--yellow);border-color:transparent;`; }
+      if (vac && other) style += `box-shadow:inset 0 -4px 0 ${TYPES[other.type].color};`;
+      html += `<span class="${cls}" style="${style}">${d}</span>`;
+    }
+    // Urlaubsnamen als Band über die Tage, pro Wochenzeile
+    for (const e of sorted().filter(e => e.type==="urlaub" && inMonth(e,m))){
+      let seg = null;
+      const flush = () => { if (seg) html += `<span class="lab ${e.status==="idee"?"li":""}" style="grid-row:${seg.row};grid-column:${seg.col} / span ${seg.n}">${esc(e.title)}</span>`; seg = null; };
+      for (let d=1; d<=days; d++){
+        const s = iso(new Date(YEAR,m,d));
+        if (s < e.start || s > (e.end||e.start)) { flush(); continue; }
+        const {row,col} = pos(d);
+        if (seg && seg.row===row) seg.n++; else { flush(); seg = {row,col,n:1}; }
+      }
+      flush();
+    }
+    return `<button class="mini" data-m="${m}"><h4>${name}</h4><div class="grid">${html}</div></button>`;
   }).join("");
   const all = sorted();
   $("#main").innerHTML = `
