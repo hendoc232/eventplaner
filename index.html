@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halbjahresplan 2027</title>
+<meta name="theme-color" content="#1b1a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plan 27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,800;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#e7d06b; --yellow-2:#efdd8a; --paper:#f1e3a0;
+  --ink:#1b1a1f; --ink-2:#3a3640;
+  --magenta:#d4337a; --violet:#5b3a99; --coral:#e2603f; --rose:#f08aa8;
+  --line:rgba(27,26,31,.85);
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--yellow);color:var(--ink)}
+body{font-family:var(--mono);font-size:14px;line-height:1.4;min-height:100vh;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Hero (Plakat-Vorderseite) ---------- */
+.hero{position:relative;overflow:hidden;color:var(--yellow);padding:calc(var(--safe-t) + 22px) 20px 22px;
+  background:
+    radial-gradient(120% 80% at 85% 15%, rgba(240,138,168,.9), transparent 55%),
+    radial-gradient(90% 90% at 10% 90%, rgba(226,96,63,.75), transparent 60%),
+    repeating-radial-gradient(circle at 70% 60%, rgba(27,26,31,.0) 0 14px, rgba(27,26,31,.18) 15px 17px, rgba(27,26,31,0) 18px 30px),
+    linear-gradient(160deg,#b8306f 0%,#6b3c95 55%,#3b2a6e 100%)}
+.hero::before{content:"";position:absolute;inset:0;mix-blend-mode:overlay;opacity:.5;
+  background:radial-gradient(circle,#000 1px,transparent 1.6px) 0 0/6px 6px}
+.hero h1{position:relative;margin:0;font-family:var(--display);font-style:italic;font-weight:900;
+  text-transform:uppercase;font-size:clamp(52px,17vw,96px);line-height:.88;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero h1 .l2{text-align:center}
+.hero h1 .l3{text-align:right}
+.hero .dates{position:relative;font-family:var(--mono);font-size:clamp(18px,5.6vw,28px);line-height:1.15;margin:-1.5em 0 0;width:max-content}
+.hero .gear{position:absolute;top:calc(var(--safe-t) + 14px);right:14px;z-index:2;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(27,26,31,.35);color:var(--yellow)}
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.stat{border:1.5px solid var(--yellow);padding:8px 10px 7px}
+.stat b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:26px;line-height:1}
+.stat small{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- Navigation ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--yellow);border-bottom:1.5px solid var(--ink);
+  padding:calc(var(--safe-t) * 0) 0 0}
+.nav-in{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;padding:7px 11px;border:1.5px solid var(--ink);text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+
+main{padding:18px 14px calc(var(--safe-b) + 110px);max-width:760px;margin:0 auto}
+
+/* ---------- Monat ---------- */
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.mhead h2{margin:0;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(40px,13vw,68px);line-height:.9;text-transform:uppercase}
+.mhead .range{font-size:11px;text-align:right;white-space:nowrap}
+.arrows{display:flex;gap:6px;margin-bottom:4px}
+.arrows button{width:34px;height:34px;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700}
+.arrows button:disabled{opacity:.25}
+
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{font-size:10px;text-align:center;padding:2px 0 4px;letter-spacing:.06em}
+.day{position:relative;aspect-ratio:1/1.12;border:1px solid var(--line);padding:3px 4px;text-align:left;display:flex;flex-direction:column;background:var(--yellow-2);overflow:hidden}
+.day.blank{border-color:transparent;background:transparent}
+.day.we{background:transparent}
+.day .n{font-size:12px;font-weight:700}
+.day.hol .n{color:var(--magenta)}
+.day.hol::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(212,51,122,.18) 5px 6px);pointer-events:none}
+.day.vac{background:var(--magenta);color:var(--yellow);border-color:var(--magenta)}
+.day.vac.idee{background:repeating-linear-gradient(135deg,var(--yellow-2) 0 4px,rgba(212,51,122,.45) 4px 6px);color:var(--ink);border-color:var(--magenta)}
+.day.vac.hol .n{color:var(--yellow)}
+.day.today{outline:2.5px solid var(--ink);outline-offset:1px}
+.day .bars{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.day .bar{height:4px;border-radius:2px}
+.day .tag{position:absolute;right:3px;top:3px;font-size:8px;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;margin:10px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border:1px solid var(--ink)}
+
+/* ---------- Einträge (Postkarten) ---------- */
+.sec-title{font-family:var(--display);font-style:italic;font-weight:900;font-size:24px;text-transform:uppercase;margin:24px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec-title small{font-family:var(--mono);font-style:normal;font-weight:400;font-size:11px}
+.card{display:grid;grid-template-columns:30px 1fr;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--ink);margin-bottom:8px;min-height:92px}
+.card .side{border-right:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.card .side span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.06em;white-space:nowrap}
+.card .body{padding:9px 11px 10px}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.card h3{margin:4px 0 2px;font-family:var(--display);font-style:italic;font-weight:900;font-size:21px;line-height:1.05;text-transform:uppercase;word-break:break-word}
+.card .meta{font-size:12px;color:var(--ink-2)}
+.card.idee{border-style:dashed;background:transparent}
+.pill{display:inline-block;padding:1px 6px;color:var(--yellow);font-weight:700}
+.empty{border:1.5px dashed var(--ink);padding:18px;text-align:center;font-size:12px}
+.hint{font-size:11px;border-left:3px solid var(--magenta);padding:4px 0 4px 9px;margin:8px 0}
+
+/* ---------- Übersicht ---------- */
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px}
+@media(min-width:560px){.minis{grid-template-columns:repeat(3,1fr)}}
+.mini{text-align:left}
+.mini h4{margin:0 0 4px;font-family:var(--display);font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;border-bottom:1.5px solid var(--ink)}
+.mini .grid{gap:2px}
+.mini .d{aspect-ratio:1;font-size:8px;display:grid;place-items:center;border:1px solid rgba(27,26,31,.35)}
+.mini .d.blank{border-color:transparent}
+.mini .d.hol{color:var(--magenta);font-weight:700}
+
+/* ---------- FAB ---------- */
+.fab{position:fixed;right:18px;bottom:calc(var(--safe-b) + 18px);z-index:30;width:64px;height:64px;border-radius:50%;
+  background:var(--ink);color:var(--yellow);font-family:var(--display);font-weight:900;font-size:38px;line-height:1;
+  box-shadow:0 6px 0 rgba(27,26,31,.25);display:grid;place-items:center}
+
+/* ---------- Sheet (Postkarten-Rückseite) ---------- */
+.backdrop{position:fixed;inset:0;z-index:40;background:rgba(27,26,31,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  background:var(--yellow);border-top:1.5px solid var(--ink);padding:0 0 calc(var(--safe-b) + 14px);max-width:760px;margin:0 auto}
+.sheet.open{transform:none}
+.postcard{display:grid;grid-template-columns:34px 1fr;margin:14px;border:1.5px solid var(--ink);background:var(--yellow-2)}
+.postcard .side{border-right:1.5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding:12px 0}
+.postcard .side span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;white-space:nowrap}
+.postcard .fields{position:relative;padding:12px 14px 6px}
+.stamp{position:absolute;top:12px;right:14px;border:1.5px solid var(--ink);font-size:9px;padding:4px 6px;text-align:center;line-height:1.2}
+.stamp b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:16px}
+label.f{display:block;margin-bottom:10px}
+label.f > span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.f input,.f textarea,.f select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:5px 0;outline:none;-webkit-appearance:none;appearance:none}
+.f textarea{min-height:58px;resize:vertical}
+.f input[type=date],.f input[type=time]{min-height:34px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;border:1.5px solid var(--ink)}
+.seg button{flex:1;padding:8px 4px;font-size:12px;font-weight:700;text-transform:uppercase;border-right:1.5px solid var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.sheet-foot{margin:4px 14px 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:6px 0;display:flex;justify-content:space-between;align-items:center}
+.sheet-foot h2{margin:0;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(26px,8.5vw,44px);text-transform:uppercase;line-height:1}
+.actions{display:flex;gap:8px;margin:12px 14px 0}
+.btn{flex:1;padding:13px 10px;border:1.5px solid var(--ink);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+.btn.primary{background:var(--ink);color:var(--yellow)}
+.btn.danger{color:var(--magenta);border-color:var(--magenta);flex:0 0 auto}
+.x{width:38px;height:38px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:18px}
+.info{font-size:12px;margin:8px 0 12px}
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 96px);transform:translate(-50%,20px);background:var(--ink);color:var(--yellow);padding:9px 14px;font-size:12px;z-index:60;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{font-size:10px;text-align:center;margin-top:30px;opacity:.7}
+</style>
+</head>
+<body>
+
+<header class="hero grain">
+  <button class="gear" id="openSettings" aria-label="Einstellungen">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+  <h1><span class="l1">Halb</span><span class="l2">Jahres</span><span class="l3">Plan</span></h1>
+  <p class="dates">01.01.<br>– 30.06.<br>&nbsp;&nbsp;2027</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="nav"><div class="nav-in" id="nav"></div></nav>
+<main id="main"></main>
+
+<button class="fab" id="fab" aria-label="Neuer Eintrag">+</button>
+
+<div class="backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const YEAR = 2027, FIRST = "2027-01-01", LAST = "2027-06-30";
+const KEY = "halbjahresplan-2027";
+const MONTHS = ["Januar","Februar","März","April","Mai","Juni"];
+const MSHORT = ["Jan","Feb","Mär","Apr","Mai","Jun"];
+const WD = ["Mo","Di","Mi","Do","Fr","Sa","So"];
+const TYPES = {
+  urlaub:{label:"Urlaub", color:"var(--magenta)"},
+  event:{label:"Event", color:"var(--violet)"},
+  aktiv:{label:"Aktivität", color:"var(--coral)"}
+};
+const STATUS = {fix:"Fix", plan:"Geplant", idee:"Idee"};
+// Gesetzliche Feiertage Berlin 2027 (Ostersonntag = 28.03.2027)
+const HOLIDAYS = {
+  "2027-01-01":"Neujahr", "2027-03-08":"Frauentag", "2027-03-26":"Karfreitag",
+  "2027-03-29":"Ostermontag", "2027-05-01":"Tag der Arbeit", "2027-05-06":"Christi Himmelfahrt",
+  "2027-05-17":"Pfingstmontag"
+};
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const dm = s => { const d = parse(s); return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.`; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wdIdx = d => (d.getDay()+6)%7; // Mo=0
+const isWorkday = s => { const w = wdIdx(parse(s)); return w < 5 && !HOLIDAYS[s]; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+// Brückentage: Feiertag am Di -> Mo davor, am Do -> Fr danach
+const BRIDGES = {};
+for (const h of Object.keys(HOLIDAYS)) {
+  const w = wdIdx(parse(h));
+  if (w === 1) BRIDGES[iso(addDays(parse(h),-1))] = HOLIDAYS[h];
+  if (w === 3) BRIDGES[iso(addDays(parse(h),1))] = HOLIDAYS[h];
+}
+
+/* ---------- State ---------- */
+let state = load();
+let view = { mode:"month", month: defaultMonth() };
+function defaultMonth(){ const t = new Date(); return (t.getFullYear()===YEAR && t.getMonth()<6) ? t.getMonth() : 0; }
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.entries)) return {budget:30, ...s}; } catch(e){}
+  return { entries:[], budget:30 };
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ toast("Speichern fehlgeschlagen"); } }
+
+const sorted = () => [...state.entries].sort((a,b) => (a.start+(a.time||"")).localeCompare(b.start+(b.time||"")));
+const on = day => sorted().filter(e => e.start <= day && (e.end||e.start) >= day);
+const inMonth = (e,m) => { const a = `${YEAR}-${pad(m+1)}-01`, b = iso(new Date(YEAR,m+1,0)); return e.start <= b && (e.end||e.start) >= a; };
+function vacDays(e){
+  let n = 0, d = parse(e.start < FIRST ? FIRST : e.start);
+  const end = (e.end||e.start) > LAST ? LAST : (e.end||e.start);
+  while (iso(d) <= end){ if (isWorkday(iso(d))) n++; d = addDays(d,1); }
+  return n;
+}
+
+/* ---------- Render ---------- */
+function render(){ renderStats(); renderNav(); view.mode === "month" ? renderMonth() : renderOverview(); }
+
+function renderStats(){
+  const vac = state.entries.filter(e => e.type==="urlaub" && e.status!=="idee").reduce((s,e)=>s+vacDays(e),0);
+  const ev = state.entries.filter(e => e.type==="event").length;
+  const ak = state.entries.filter(e => e.type==="aktiv").length;
+  $("#stats").innerHTML =
+    `<div class="stat"><b>${vac}<span style="font-size:15px">/${state.budget}</span></b><small>Urlaubstage</small></div>
+     <div class="stat"><b>${ev}</b><small>Events</small></div>
+     <div class="stat"><b>${ak}</b><small>Aktivitäten</small></div>`;
+}
+
+function renderNav(){
+  const chips = MSHORT.map((m,i) => `<button class="chip" data-m="${i}" aria-pressed="${view.mode==="month"&&view.month===i}">${m}</button>`).join("");
+  $("#nav").innerHTML = `<button class="chip" data-m="all" aria-pressed="${view.mode==="all"}">Übersicht</button>` + chips;
+}
+
+function monthGrid(m, cellFn, blankCls){
+  const first = new Date(YEAR,m,1), days = new Date(YEAR,m+1,0).getDate();
+  let html = "";
+  for (let i=0;i<wdIdx(first);i++) html += `<div class="${blankCls} blank"></div>`;
+  for (let d=1; d<=days; d++) html += cellFn(iso(new Date(YEAR,m,d)), d);
+  return html;
+}
+
+function renderMonth(){
+  const m = view.month, today = iso(new Date());
+  const last = new Date(YEAR,m+1,0).getDate();
+  const cells = monthGrid(m, (s,d) => {
+    const es = on(s), w = wdIdx(parse(s));
+    const vac = es.find(e => e.type==="urlaub");
+    const cls = ["day", w>4?"we":"", HOLIDAYS[s]?"hol":"", vac?"vac":"", vac&&vac.status==="idee"?"idee":"", s===today?"today":""].join(" ");
+    const bars = es.filter(e => e.type!=="urlaub").slice(0,3).map(e => `<span class="bar" style="background:${TYPES[e.type].color};${e.status==="idee"?"opacity:.45":""}"></span>`).join("");
+    const tag = HOLIDAYS[s] ? "★" : (BRIDGES[s] ? "◆" : "");
+    const title = [HOLIDAYS[s], BRIDGES[s] && `Brückentag (${BRIDGES[s]})`, ...es.map(e=>e.title)].filter(Boolean).join(" · ");
+    return `<button class="${cls}" data-day="${s}" title="${esc(title)}"><span class="n">${d}</span>${tag?`<span class="tag">${tag}</span>`:""}<span class="bars">${bars}</span></button>`;
+  }, "day");
+
+  const list = sorted().filter(e => inMonth(e,m));
+  const hol = Object.entries(HOLIDAYS).filter(([k]) => parse(k).getMonth()===m);
+  const br = Object.entries(BRIDGES).filter(([k]) => parse(k).getMonth()===m);
+
+  $("#main").innerHTML = `
+    <div class="mhead">
+      <h2>${MONTHS[m]}</h2>
+      <div><div class="arrows"><button data-step="-1" ${m===0?"disabled":""} aria-label="Vorheriger Monat">←</button><button data-step="1" ${m===5?"disabled":""} aria-label="Nächster Monat">→</button></div>
+      <div class="range">01.${pad(m+1)}.–${last}.${pad(m+1)}.${YEAR}</div></div>
+    </div>
+    <div class="grid">${WD.map(w=>`<div class="wd">${w}</div>`).join("")}${cells}</div>
+    <div class="legend">
+      <span><i style="background:var(--magenta)"></i>Urlaub</span>
+      <span><i style="background:var(--violet)"></i>Event</span>
+      <span><i style="background:var(--coral)"></i>Aktivität</span>
+      <span>★ Feiertag</span><span>◆ Brückentag</span>
+    </div>
+    ${hol.map(([k,v]) => `<div class="hint">★ ${dm(k)} ${v} (${WD[wdIdx(parse(k))]})</div>`).join("")}
+    ${br.map(([k,v]) => `<div class="hint">◆ ${dm(k)} Brückentag nach ${v} – 1 Urlaubstag = 4 Tage frei</div>`).join("")}
+    <div class="sec-title">Im ${MONTHS[m]} <small>${list.length} ${list.length===1?"Eintrag":"Einträge"}</small></div>
+    ${list.length ? list.map(card).join("") : `<div class="empty">Noch nichts geplant.<br>Tippe auf einen Tag oder auf +</div>`}
+    <div class="foot">Daten bleiben nur auf diesem Gerät · Backup unter ⚙︎</div>`;
+}
+
+function card(e){
+  const t = TYPES[e.type], range = (e.end && e.end!==e.start) ? `${dm(e.start)}–${dm(e.end)}` : dm(e.start);
+  const vd = vacDays(e), extra = e.type==="urlaub" ? ` · ${vd} ${vd===1?"Urlaubstag":"Urlaubstage"}` : "";
+  return `<button class="card ${e.status==="idee"?"idee":""}" data-id="${e.id}">
+    <div class="side"><span>${range}${YEAR}</span></div>
+    <div class="body">
+      <div class="top"><span class="pill" style="background:${t.color}">${t.label}</span><span>${STATUS[e.status]||""}</span></div>
+      <h3>${esc(e.title)}</h3>
+      <div class="meta">${[e.time, e.place].filter(Boolean).map(esc).join(" · ")}${extra}</div>
+      ${e.note?`<div class="meta" style="margin-top:3px">${esc(e.note)}</div>`:""}
+    </div></button>`;
+}
+
+function renderOverview(){
+  const minis = MONTHS.map((name,m) => {
+    const cells = monthGrid(m, (s,d) => {
+      const es = on(s); const e = es[0];
+      let style = "";
+      if (e){ style = e.status==="idee" ? `border-color:${TYPES[e.type].color};border-width:2px` : `background:${TYPES[e.type].color};color:var(--yellow);border-color:transparent`; }
+      return `<span class="d ${HOLIDAYS[s]?"hol":""}" style="${style}">${d}</span>`;
+    }, "d");
+    return `<button class="mini" data-m="${m}"><h4>${name}</h4><div class="grid">${cells}</div></button>`;
+  }).join("");
+  const all = sorted();
+  $("#main").innerHTML = `
+    <div class="mhead"><h2>Jan–Jun</h2><div class="range">01.01.–30.06.${YEAR}</div></div>
+    <div class="minis">${minis}</div>
+    <div class="sec-title">Alle Einträge <small>${all.length}</small></div>
+    ${all.length ? all.map(card).join("") : `<div class="empty">Noch keine Einträge. Tippe auf +</div>`}
+    <div class="foot">Daten bleiben nur auf diesem Gerät · Backup unter ⚙︎</div>`;
+}
+
+/* ---------- Sheet: Eintrag ---------- */
+let draft = null;
+function openEntry(e){
+  draft = e ? {...e} : {id:null, title:"", type:"urlaub", status:"plan", start:e?.start, end:"", time:"", place:"", note:""};
+  if (!draft.start) draft.start = `${YEAR}-${pad(view.month+1)}-01`;
+  if (!draft.end) draft.end = draft.start;
+  const seg = (name, obj, cur) => `<div class="seg" data-seg="${name}">${Object.entries(obj).map(([k,v]) => `<button type="button" data-v="${k}" aria-pressed="${k===cur}">${typeof v==="string"?v:v.label}</button>`).join("")}</div>`;
+  $("#sheet").innerHTML = `
+    <form id="entryForm" autocomplete="off">
+    <div class="postcard">
+      <div class="side"><span id="sideTxt"></span></div>
+      <div class="fields">
+        <div class="stamp">Plan<b>27</b>H1</div>
+        <label class="f" style="padding-right:64px"><span>Was?</span><input name="title" required maxlength="80" placeholder="z. B. Lissabon, CSD, Konzert …" value="${esc(draft.title)}"></label>
+        <label class="f" style="clear:both"><span>Art</span>${seg("type", TYPES, draft.type)}</label>
+        <div class="row2">
+          <label class="f"><span>Von</span><input type="date" name="start" min="${FIRST}" max="${LAST}" required value="${draft.start}"></label>
+          <label class="f"><span>Bis</span><input type="date" name="end" min="${draft.start}" value="${draft.end}"></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span>Uhrzeit</span><input type="time" name="time" value="${esc(draft.time)}"></label>
+          <label class="f"><span>Ort</span><input name="place" maxlength="60" value="${esc(draft.place)}"></label>
+        </div>
+        <label class="f"><span>Status</span>${seg("status", STATUS, draft.status)}</label>
+        <label class="f"><span>Notiz</span><textarea name="note" maxlength="400">${esc(draft.note)}</textarea></label>
+        <div class="info" id="vacInfo"></div>
+      </div>
+    </div>
+    <div class="sheet-foot"><h2>${draft.id ? "Eintrag" : "Neuer Eintrag"}</h2><button type="button" class="x" data-close aria-label="Schließen">✕</button></div>
+    <div class="actions">
+      ${draft.id ? `<button type="button" class="btn danger" id="del">Löschen</button>` : ""}
+      <button type="submit" class="btn primary">Speichern</button>
+    </div>
+    </form>`;
+  const f = $("#entryForm");
+  const upd = () => {
+    const s = f.start.value, e = f.end.value;
+    if (e && s && e < s) f.end.value = s;
+    f.end.min = s || FIRST;
+    $("#sideTxt").textContent = s ? `${dm(s)}${f.end.value && f.end.value!==s ? "–"+dm(f.end.value) : ""}${YEAR} · ${TYPES[draft.type].label}` : "";
+    $("#vacInfo").textContent = (draft.type==="urlaub" && s) ? `→ ${(n=>n+(n===1?" Urlaubstag":" Urlaubstage"))(vacDays({start:s,end:f.end.value||s}))} (ohne Wochenenden & Feiertage)` : "";
+  };
+  f.addEventListener("input", upd);
+  f.querySelectorAll("[data-seg]").forEach(g => g.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-v]"); if (!b) return;
+    draft[g.dataset.seg] = b.dataset.v;
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+    upd();
+  }));
+  f.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const d = {...draft, title:f.title.value.trim(), start:f.start.value, end:f.end.value||f.start.value, time:f.time.value, place:f.place.value.trim(), note:f.note.value.trim()};
+    if (!d.title || !d.start) return;
+    if (d.id) state.entries = state.entries.map(x => x.id===d.id ? d : x);
+    else { d.id = uid(); state.entries.push(d); }
+    save(); closeSheet();
+    view = {mode:view.mode, month: view.mode==="month" ? parse(d.start).getMonth() : view.month};
+    render(); toast("Gespeichert");
+  });
+  const del = $("#del");
+  if (del) del.addEventListener("click", () => {
+    if (!confirm(`„${draft.title}“ löschen?`)) return;
+    state.entries = state.entries.filter(x => x.id!==draft.id); save(); closeSheet(); render(); toast("Gelöscht");
+  });
+  upd(); openSheet();
+}
+
+/* ---------- Sheet: Einstellungen ---------- */
+function openSettings(){
+  $("#sheet").innerHTML = `
+    <div class="postcard">
+      <div class="side"><span>Einstellungen · Backup</span></div>
+      <div class="fields">
+        <label class="f"><span>Urlaubstage-Budget Jan–Jun</span><input type="number" id="budget" min="0" max="60" inputmode="numeric" value="${state.budget}"></label>
+        <p class="info">Deine Einträge werden nur auf diesem Gerät gespeichert. Mach ab und zu ein Backup.</p>
+        <div class="actions" style="margin:0 0 8px;flex-wrap:wrap">
+          <button class="btn" id="ics">Kalender (.ics)</button>
+          <button class="btn" id="exp">Backup sichern</button>
+        </div>
+        <div class="actions" style="margin:0 0 10px">
+          <button class="btn" id="impBtn">Backup laden</button>
+          <input type="file" id="imp" accept="application/json,.json" hidden>
+        </div>
+        <p class="info">„Kalender (.ics)“ exportiert alle Einträge außer Ideen – auf dem iPhone öffnen und zu Apple- oder Google-Kalender hinzufügen.</p>
+        <div class="actions" style="margin:0 0 10px"><button class="btn danger" style="flex:1" id="reset">Alles löschen</button></div>
+      </div>
+    </div>
+    <div class="sheet-foot"><h2>Einstellungen</h2><button type="button" class="x" data-close aria-label="Schließen">✕</button></div>`;
+  $("#budget").addEventListener("change", e => { state.budget = Math.max(0, parseInt(e.target.value)||0); save(); renderStats(); });
+  $("#exp").addEventListener("click", () => download(`halbjahresplan-2027-backup-${iso(new Date())}.json`, JSON.stringify(state,null,2), "application/json"));
+  $("#ics").addEventListener("click", () => download("halbjahresplan-2027.ics", toICS(), "text/calendar"));
+  $("#impBtn").addEventListener("click", () => $("#imp").click());
+  $("#imp").addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data.entries)) throw 0;
+      if (!confirm(`${data.entries.length} Einträge laden? Der aktuelle Stand wird ersetzt.`)) return;
+      state = {budget:30, ...data}; save(); closeSheet(); render(); toast("Backup geladen");
+    } catch(_) { toast("Datei nicht lesbar"); }
+  });
+  $("#reset").addEventListener("click", () => {
+    if (!confirm("Wirklich alle Einträge löschen? Das lässt sich nicht rückgängig machen.")) return;
+    state = {entries:[], budget:state.budget}; save(); closeSheet(); render(); toast("Alles gelöscht");
+  });
+  openSheet();
+}
+
+function toICS(){
+  const icsEsc = s => String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const ymd = s => s.replace(/-/g,"");
+  const stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Halbjahresplan 2027//DE","CALSCALE:GREGORIAN"];
+  for (const e of sorted().filter(e => e.status!=="idee")){
+    lines.push("BEGIN:VEVENT", `UID:${e.id}@halbjahresplan`, `DTSTAMP:${stamp}`);
+    if (e.time && e.start===(e.end||e.start)){
+      const t = e.time.replace(":","")+"00";
+      const [h,mi] = e.time.split(":").map(Number); const endH = pad(Math.min(h+2,23)), endT = `${endH}${pad(mi)}00`;
+      lines.push(`DTSTART:${ymd(e.start)}T${t}`, `DTEND:${ymd(e.start)}T${endT}`);
+    } else {
+      lines.push(`DTSTART;VALUE=DATE:${ymd(e.start)}`, `DTEND;VALUE=DATE:${ymd(iso(addDays(parse(e.end||e.start),1)))}`);
+    }
+    lines.push(`SUMMARY:${icsEsc(`${e.title} (${TYPES[e.type].label})`)}`);
+    if (e.place) lines.push(`LOCATION:${icsEsc(e.place)}`);
+    if (e.note) lines.push(`DESCRIPTION:${icsEsc(e.note)}`);
+    lines.push("END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
+}
+
+function download(name, text, type){
+  const file = new File([text], name, {type});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    navigator.share({files:[file], title:name}).catch(()=>{});
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+  }
+}
+
+/* ---------- Sheet open/close, toast ---------- */
+function openSheet(){ $("#backdrop").classList.add("open"); $("#sheet").classList.add("open"); document.body.style.overflow="hidden"; }
+function closeSheet(){ $("#backdrop").classList.remove("open"); $("#sheet").classList.remove("open"); document.body.style.overflow=""; }
+let tt; function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),1800); }
+
+/* ---------- Events ---------- */
+$("#nav").addEventListener("click", e => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  view = b.dataset.m==="all" ? {mode:"all", month:view.month} : {mode:"month", month:+b.dataset.m};
+  render(); b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+});
+$("#main").addEventListener("click", e => {
+  const day = e.target.closest("[data-day]"); if (day) return openEntry({start:day.dataset.day, end:day.dataset.day, ...{id:null,title:"",type:"urlaub",status:"plan",time:"",place:"",note:""}});
+  const c = e.target.closest("[data-id]"); if (c) return openEntry(state.entries.find(x => x.id===c.dataset.id));
+  const st = e.target.closest("[data-step]"); if (st){ view.month = Math.min(5, Math.max(0, view.month + +st.dataset.step)); render(); return; }
+  const mini = e.target.closest(".mini"); if (mini){ view = {mode:"month", month:+mini.dataset.m}; render(); window.scrollTo({top:$(".nav").offsetTop, behavior:"smooth"}); }
+});
+$("#fab").addEventListener("click", () => openEntry(null));
+$("#openSettings").addEventListener("click", openSettings);
+$("#backdrop").addEventListener("click", closeSheet);
+$("#sheet").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") closeSheet(); });
+
+// Wischen links/rechts wechselt den Monat
+let sx=null, sy=null;
+$("#main").addEventListener("touchstart", e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+$("#main").addEventListener("touchend", e => {
+  if (sx===null || view.mode!=="month") return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx=null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)*1.5){
+    const nm = view.month + (dx<0?1:-1); if (nm>=0 && nm<=5){ view.month=nm; render(); }
+  }
+}, {passive:true});
+
+render();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
